@@ -1438,7 +1438,7 @@ let quizScoreNum = 0;
 let activeSubject = "";
 let selectedUnit = null;
 let selectedDifficulty = "easy";
-let selectedQuestionCount = 5;
+// selectedQuestionCount removed — use currentQuizCount instead
 
 /* QUIZ SETUP FLOW */
 
@@ -1549,8 +1549,8 @@ function launchQuiz() {
 
     // Shuffle and limit
     questions = [...questions].sort(() => Math.random() - 0.5);
-    if (selectedQuestionCount < questions.length) {
-        questions = questions.slice(0, selectedQuestionCount);
+    if (currentQuizCount < questions.length) {
+        questions = questions.slice(0, currentQuizCount);
     }
 
     currentQuiz = questions;
