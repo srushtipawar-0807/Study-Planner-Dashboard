@@ -1530,6 +1530,7 @@ function backToSubjects() {
 }
 
 function launchQuiz() {
+    console.log("🎯 launchQuiz fired — currentQuizCount:", currentQuizCount, "| selectedDifficulty:", selectedDifficulty, "| selectedUnit:", selectedUnit);
     if (selectedUnit === null) {
         showToast("⚠️ Please select a unit first!", "error");
         return;
