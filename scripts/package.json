@@ -1,0 +1,14 @@
+﻿{
+  "name": "study-planner-reminder-script",
+  "version": "1.0.0",
+  "description": "GitHub Actions script to send FCM push notifications for Study Planner",
+  "main": "send-reminders.js",
+  "scripts": {
+    "start": "node send-reminders.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  },
+  "engines": { "node": ">=20" },
+  "private": true
+}

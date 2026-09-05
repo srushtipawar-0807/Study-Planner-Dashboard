@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    <meta name="description"
+        content="StudyPlanner — Your personal dashboard to plan tasks, track progress, take quizzes, and stay motivated.">
+    <title>StudyPlanner — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ================= WELCOME SPLASH SCREEN ================= -->
+
+    <div id="welcomeScreen" class="welcome-screen">
+
+        <!-- Floating background shapes -->
+        <div class="welcome-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+
+        <div class="welcome-content">
+
+            <!-- Animated Logo -->
+            <div class="welcome-logo">
+                <div class="welcome-logo-icon">📚</div>
+                <div class="welcome-logo-ring"></div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="welcome-title">
+                <span class="welcome-title-line">Study</span>
+                <span class="welcome-title-line accent">Planner</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="welcome-tagline">
+                Plan smarter. Study better. Achieve more.
+            </p>
+
+            <!-- Feature pills -->
+            <div class="welcome-features">
+                <div class="welcome-pill">📊 Dashboard</div>
+                <div class="welcome-pill">📝 Tasks</div>
+                <div class="welcome-pill">🧠 Quizzes</div>
+                <div class="welcome-pill">🤖 AI Assistant</div>
+            </div>
+
+            <!-- Get Started Button -->
+            <button class="welcome-btn" onclick="dismissWelcome()">
+                Get Started
+                <span class="welcome-btn-arrow">→</span>
+            </button>
+
+            <!-- Bottom credit -->
+            <p class="welcome-credit">Made with ❤️ by Srushti Pawar</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            📚 <span>StudyPlanner</span>
+        </div>
+
+        <nav>
+            <button class="nav-item active" id="nav-dashboard" onclick="showSection('dashboard')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </button>
+
+            <button class="nav-item" id="nav-calendar" onclick="showSection('calendar')">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Study Calendar</span>
+            </button>
+
+            <button class="nav-item" id="nav-tasks" onclick="showSection('tasks')">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">My Tasks</span>
+            </button>
+
+            <button class="nav-item" id="nav-quiz" onclick="showSection('quiz')">
+                <span class="nav-icon">🧠</span>
+                <span class="nav-label">Quizzes</span>
+            </button>
+            <button class="nav-item" id="nav-syllabus" onclick="showSection('syllabus')">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Syllabus & Notes</span>
+            </button>
+
+
+            <button class="nav-item" id="nav-motivation" onclick="showSection('motivation')">
+                <span class="nav-icon">💡</span>
+                <span class="nav-label">Motivation</span>
+            </button>
+
+            <button class="nav-item" id="nav-ai" onclick="showSection('ai')">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-label">AI Assistant</span>
+            </button>
+
+            <button class="nav-item" id="nav-profile" onclick="showSection('profile')">
+                <span class="nav-icon">👩🏻</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="nav-label">Keep learning 🚀</span>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+            <div>
+                <h1 id="greeting">Good Morning, Srushti 👋</h1>
+                <p>Let's make today productive.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="darkToggle" class="icon-btn" onclick="toggleDark()" title="Toggle Dark Mode">🌙</button>
+                <button class="icon-btn" onclick="showSection('profile')" title="Profile">👩🏻</button>
+                <div class="date-badge">
+                    📅 <span id="todayDate">14 August 2026</span>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- =====================================================
+             DASHBOARD
+        ====================================================== -->
+
+        <section id="dashboard" class="page-section">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-card">
+                <div>
+                    <span class="small-label">YOUR STUDY JOURNEY</span>
+                    <h2>Ready to study?</h2>
+                    <p>Plan your day, complete your tasks and test your knowledge.</p>
+                    <button class="primary-button" onclick="openTaskModal()">+ Add Study Task</button>
+                </div>
+                <div class="welcome-icon">🎓</div>
+            </div>
+
+            <!-- STREAK BAR -->
+            <div class="streak-bar">
+                <div class="streak-item">
+                    <span class="streak-icon">🔥</span>
+                    <div>
+                        <strong id="streakCount">0 Day Streak</strong>
+                        <small>Keep it up!</small>
+                    </div>
+                </div>
+                <div class="streak-divider"></div>
+                <div class="streak-item">
+                    <span class="streak-icon">📈</span>
+                    <div>
+                        <strong id="progressPercent">0% Complete</strong>
+                        <small>Today's tasks</small>
+                    </div>
+                </div>
+                <div class="streak-divider"></div>
+                <div class="streak-item">
+                    <span class="streak-icon">🏆</span>
+                    <div>
+                        <strong id="bestScore">0%</strong>
+                        <small>Best quiz score</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-section card">
+                <div class="progress-header">
+                    <strong>Today's Progress</strong>
+                    <span id="progressLabel">0 / 0 tasks</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <!-- STAT CARDS -->
+            <div class="stats">
+
+                <button class="stat-card" onclick="openTaskFilter('all')">
+                    <div class="stat-icon blue">📚</div>
+                    <div class="stat-info">
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                        <span>View all tasks →</span>
+                    </div>
+                </button>
+
+                <button class="stat-card" onclick="openTaskFilter('completed')">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-info">
+                        <p>Completed</p>
+                        <h2 id="completedTasks">0</h2>
+                        <span>View completed →</span>
+                    </div>
+                </button>
+
+                <button class="stat-card" onclick="openTaskFilter('pending')">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-info">
+                        <p>Pending</p>
+                        <h2 id="pendingTasks">0</h2>
+                        <span>View pending →</span>
+                    </div>
+                </button>
+
+                <button class="stat-card" onclick="showSection('quiz')">
+                    <div class="stat-icon purple">🏆</div>
+                    <div class="stat-info">
+                        <p>Quiz Score</p>
+                        <h2 id="quizScore">0%</h2>
+                        <span>Take a quiz →</span>
+                    </div>
+                </button>
+
+            </div>
+
+            <!-- LOWER DASHBOARD GRID -->
+            <div class="dashboard-grid">
+
+                <!-- TODAY TASKS -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Today's Tasks</h2>
+                            <p class="card-subtitle">Your study plan for today</p>
+                        </div>
+                        <button class="text-button" onclick="openTaskFilter('all')">View All →</button>
+                    </div>
+                    <div id="todayTasks"></div>
+                </div>
+
+                <!-- DAILY MOTIVATION -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Daily Motivation</h2>
+                            <p class="card-subtitle">Stay focused and keep going</p>
+                        </div>
+                        <button class="text-button" onclick="showSection('motivation')">More →</button>
+                    </div>
+                    <div class="quote-box">
+                        <div class="quote-icon">💡</div>
+                        <p id="dashboardQuote">Believe in yourself.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- UPCOMING TASKS -->
+            <div class="card upcoming-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Upcoming Study Tasks</h2>
+                        <p class="card-subtitle">Your next scheduled activities</p>
+                    </div>
+                    <button class="text-button" onclick="showSection('calendar')">Open Calendar →</button>
+                </div>
+                <div id="upcomingTasks"></div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CALENDAR
+        ====================================================== -->
+
+        <section id="calendar" class="page-section hidden">
+
+            <div class="section-title">
+                <div>
+                    <h2>📅 Study Calendar</h2>
+                    <p>Click a date to see or add study tasks.</p>
+                </div>
+                <button class="primary-button" onclick="openTaskModal()">+ Add Task</button>
+            </div>
+
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <button class="calendar-arrow" onclick="previousMonth()">←</button>
+                    <h2 id="monthYear">August 2026</h2>
+                    <button class="calendar-arrow" onclick="nextMonth()">→</button>
+                </div>
+
+                <div class="weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TASKS
+        ====================================================== -->
+
+        <section id="tasks" class="page-section hidden">
+
+            <div class="section-title">
+                <div>
+                    <h2>📝 My Study Tasks</h2>
+                    <p>Manage your study activities.</p>
+                </div>
+                <button class="primary-button" onclick="openTaskModal()">+ Add Task</button>
+            </div>
+
+            <div class="task-filters">
+                <button onclick="setTaskFilter('all')" class="filter-button active-filter" id="filter-all">All</button>
+                <button onclick="setTaskFilter('pending')" class="filter-button" id="filter-pending">Pending</button>
+                <button onclick="setTaskFilter('completed')" class="filter-button"
+                    id="filter-completed">Completed</button>
+            </div>
+
+            <div class="card">
+                <div id="taskList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             QUIZ
+====================================================== -->
+
+        <section id="quiz" class="page-section hidden">
+
+            <div class="section-title">
+                <div>
+                    <h2>🧠 Study Quizzes</h2>
+                    <p>Test your knowledge unit-by-unit with custom difficulty.</p>
+                </div>
+            </div>
+
+            <!-- STEP 1: SUBJECT SELECTION -->
+            <div class="quiz-subjects" id="quizSubjects">
+
+                <button class="quiz-subject" onclick="showQuizSetup('os')">
+                    <span class="quiz-icon">💻</span>
+                    <strong>Operating System</strong>
+                    <small>OSY • 5 Units</small>
+                </button>
+
+                <button class="quiz-subject" onclick="showQuizSetup('se')">
+                    <span class="quiz-icon">⚙️</span>
+                    <strong>Software Engineering</strong>
+                    <small>SE • 6 Units</small>
+                </button>
+
+                <button class="quiz-subject" onclick="showQuizSetup('da')">
+                    <span class="quiz-icon">📊</span>
+                    <strong>Data Analytics</strong>
+                    <small>DA • 5 Units</small>
+                </button>
+
+            </div>
+
+            <!-- STEP 2: QUIZ SETUP (Unit, Difficulty, Count) -->
+            <div id="quizSetup" class="quiz-setup-card hidden">
+
+                <div class="quiz-setup-header">
+                    <button class="back-button" onclick="backToSubjects()">← Back</button>
+                    <div>
+                        <h2 id="setupSubjectTitle">Select Options</h2>
+                        <p>Choose your unit, difficulty and question count.</p>
+                    </div>
+                </div>
+
+                <!-- Unit Selection -->
+                <div class="setup-group">
+                    <label class="setup-label">📖 Select Unit</label>
+                    <div id="unitButtons" class="unit-grid"></div>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="setup-group">
+                    <label class="setup-label">🎯 Difficulty Level</label>
+                    <div class="difficulty-grid">
+                        <button class="diff-btn diff-easy active-diff" onclick="setDifficulty('easy', this)">
+                            <span class="diff-emoji">🟢</span>
+                            <strong>Easy</strong>
+                            <small>Basic concepts</small>
+                        </button>
+                        <button class="diff-btn diff-moderate" onclick="setDifficulty('moderate', this)">
+                            <span class="diff-emoji">🟡</span>
+                            <strong>Moderate</strong>
+                            <small>Applied knowledge</small>
+                        </button>
+                        <button class="diff-btn diff-hard" onclick="setDifficulty('hard', this)">
+                            <span class="diff-emoji">🔴</span>
+                            <strong>Hard</strong>
+                            <small>Advanced problems</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Count -->
+                <div class="setup-group">
+                    <label class="setup-label">📝 Number of Questions</label>
+                    <div class="count-grid" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch;">
+                        <button class="count-btn active-count" onclick="setQuestionCount(10, this)">10</button>
+                        <button class="count-btn" onclick="setQuestionCount(20, this)">20</button>
+                        <button class="count-btn" onclick="setQuestionCount(30, this)">30</button>
+
+                        <!-- Custom Typing Box (Max limit set to 70) -->
+                        <input type="number" id="customQuestionCount" placeholder="Custom (Max 70)" min="1" max="70"
+                            class="custom-count-input" oninput="setCustomQuestionCount(this.value)">
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button class="primary-button quiz-start-btn" onclick="launchQuiz()">
+                    🚀 Start Quiz
+                </button>
+
+            </div>
+
+            <!-- STEP 3: ACTIVE QUIZ AREA -->
+            <div id="quizArea" class="quiz-card hidden"></div>
+
+            <!-- QUIZ HISTORY -->
+            <div class="card" style="margin-top:24px;">
+                <div class="card-header">
+                    <div>
+                        <h2>Quiz History</h2>
+                        <p class="card-subtitle">Your recent quiz attempts</p>
+                    </div>
+                </div>
+                <div id="quizHistory"></div>
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             MOTIVATION
+        ====================================================== -->
+
+        <section id="motivation" class="page-section hidden">
+
+            <div class="section-title">
+                <div>
+                    <h2>💡 Daily Motivation</h2>
+                    <p>A little motivation for your study journey.</p>
+                </div>
+            </div>
+
+            <!-- HERO QUOTE -->
+            <div class="motivation-hero">
+                <div class="big-quote">"</div>
+                <p id="largeQuote">Study today, succeed tomorrow.</p>
+                <p id="quoteAuthor" class="quote-author">— Unknown</p>
+                <button class="motivation-btn" onclick="newQuote()">✨ New Quote</button>
+            </div>
+
+            <!-- QUOTE GRID -->
+            <div class="quote-grid" id="quoteGrid"></div>
+
+        </section>
+
+
+        <!-- =====================================================
+             AI ASSISTANT
+        ====================================================== -->
+
+        <section id="ai" class="page-section hidden">
+
+            <div class="section-title">
+                <div>
+                    <h2>🤖 AI Study Assistant</h2>
+                    <p>Ask anything about your subjects or get a study plan.</p>
+                </div>
+                <button class="text-button" onclick="clearChat()">Clear Chat</button>
+            </div>
+
+            <div class="chat-container card">
+
+                <!-- Quick Prompts -->
+                <div class="quick-prompts">
+                    <button onclick="sendQuickPrompt('Create a study plan for OS exam in 3 days')">📋 Study
+                        Plan</button>
+                    <button onclick="sendQuickPrompt('Explain process scheduling in OS')">💻 OS Help</button>
+                    <button onclick="sendQuickPrompt('What is SDLC in Software Engineering?')">⚙️ SE Help</button>
+                    <button onclick="sendQuickPrompt('Explain data types in Data Analytics')">📊 DA Help</button>
+                </div>
+
+                <!-- Messages -->
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-msg bot-msg">
+                        <div class="bot-avatar">🤖</div>
+                        <div class="chat-bubble">
+                            👋 Hi Srushti! I'm your AI Study Assistant.<br><br>
+                            Ask me anything about <strong>Operating Systems</strong>, <strong>Software
+                                Engineering</strong>, or <strong>Data Analytics</strong> — or ask me to create a
+                            <strong>study plan</strong> for you!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input -->
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about your studies..."
+                        onkeydown="if(event.key==='Enter') sendChat()">
+                    <button class="primary-button send-btn" onclick="sendChat()">Send ➤</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PROFILE
+        ====================================================== -->
+
+        <section id="profile" class="page-section hidden">
+
+            <div class="section-title">
+                <div>
+                    <h2>👩🏻 My Profile</h2>
+                    <p>Your study statistics and achievements.</p>
+                </div>
+            </div>
+
+            <div class="profile-card card">
+                <div class="profile-avatar">SP</div>
+                <div class="profile-info">
+                    <h2>Srushti Pawar</h2>
+                    <p>Computer Engineering Student</p>
+                    <div class="profile-tags">
+                        <span>📚 Study Enthusiast</span>
+                        <span>💻 Tech Learner</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats" style="margin-top:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📚</div>
+                    <div class="stat-info">
+                        <p>Total Tasks</p>
+                        <h2 id="profileTotal">0</h2>
+                        <span>Created</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-info">
+                        <p>Completed</p>
+                        <h2 id="profileDone">0</h2>
+                        <span>Tasks done</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">🏆</div>
+                    <div class="stat-info">
+                        <p>Best Quiz</p>
+                        <h2 id="profileBest">0%</h2>
+                        <span>Top score</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">🔥</div>
+                    <div class="stat-info">
+                        <p>Day Streak</p>
+                        <h2 id="profileStreak">0</h2>
+                        <span>Days active</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACHIEVEMENTS -->
+            <div class="card" style="margin-top:24px;">
+                <div class="card-header">
+                    <div>
+                        <h2>Achievements</h2>
+                        <p class="card-subtitle">Milestones you've unlocked</p>
+                    </div>
+                </div>
+                <div id="achievementList" class="achievement-grid"></div>
+            </div>
+
+        </section>
+        <!-- =====================================================
+             SYLLABUS & NOTES
+        ====================================================== -->
+        <section id="syllabus" class="page-section hidden">
+            <div class="section-header">
+                <h2>📚 Syllabus & Notes</h2>
+                <p>MSBTE K Scheme Curriculum — Reference PDFs</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
+
+                <!-- Operating System PDF -->
+                <div class="card" style="padding: 0; overflow: hidden; border-radius: 14px;">
+                    <div style="padding: 16px 20px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 22px;">💻</span>
+                        <div>
+                            <h3 style="margin: 0; font-size: 16px;">Operating System</h3>
+                            <small style="color: var(--text-3);">OSY • K Scheme • Code: 315319</small>
+                        </div>
+                        <a href="315319-OPERATING SYSTEM.pdf" target="_blank"
+                            style="margin-left: auto; padding: 8px 18px; background: var(--primary); color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                            ↗ Open PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Software Engineering PDF -->
+                <div class="card" style="padding: 0; overflow: hidden; border-radius: 14px;">
+                    <div style="padding: 16px 20px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 22px;">⚙️</span>
+                        <div>
+                            <h3 style="margin: 0; font-size: 16px;">Software Engineering</h3>
+                            <small style="color: var(--text-3);">STE • K Scheme • Code: 315323</small>
+                        </div>
+                        <a href="315323-SOFTWARE ENGINEERING.pdf" target="_blank"
+                            style="margin-left: auto; padding: 8px 18px; background: var(--primary); color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                            ↗ Open PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Data Analytics PDF -->
+                <div class="card" style="padding: 0; overflow: hidden; border-radius: 14px;">
+                    <div style="padding: 16px 20px; display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 22px;">📊</span>
+                        <div>
+                            <h3 style="margin: 0; font-size: 16px;">Data Analytics</h3>
+                            <small style="color: var(--text-3);">DAN • K Scheme • Code: 315326</small>
+                        </div>
+                        <a href="315326-DATA ANALYTICS.pdf" target="_blank"
+                            style="margin-left: auto; padding: 8px 18px; background: var(--primary); color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">
+                            ↗ Open PDF
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+    </main>
+
+
+    <!-- =====================================================
+         ADD TASK MODAL
+    ====================================================== -->
+
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Add Study Task</h2>
+                    <p>Add a task to your study plan.</p>
+                </div>
+                <button class="close-button" onclick="closeTaskModal()">×</button>
+            </div>
+
+            <label>Task Name</label>
+            <input type="text" id="taskInput" placeholder="e.g. Study Process Management">
+
+            <label>Subject</label>
+            <select id="taskSubject">
+                <option value="OSY">Operating System</option>
+                <option value="SE">Software Engineering</option>
+                <option value="DA">Data Analytics</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Study Date</label>
+            <input type="date" id="taskDate">
+
+            <label>⏰ Reminder Time <small style="color:var(--text-3);font-weight:400;">(Get notified at this time)</small></label>
+            <input type="time" id="taskReminderTime" placeholder="e.g. 09:00">
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option value="High">🔴 High</option>
+                <option value="Medium" selected>🟡 Medium</option>
+                <option value="Low">🟢 Low</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button class="primary-button" onclick="saveTask()">Save Task</button>
+                <button class="cancel-button" onclick="closeTaskModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         DATE TASK POPUP (CALENDAR DAY MODAL)
+    ====================================================== -->
+
+    <div id="dayModal" class="modal hidden">
+        <div class="modal-content day-popup">
+            <div class="modal-header">
+                <button class="back-button" onclick="closeDayModal()" title="Go Back">← Back</button>
+                <div class="modal-title">
+                    <h2 id="selectedDateTitle">Study Tasks</h2>
+                    <p>Tasks scheduled for this day</p>
+                </div>
+            </div>
+            <div id="selectedDateTasks" class="tasks-container"></div>
+            <button class="primary-button full-button" onclick="addTaskForSelectedDate()">
+                + Add Task for This Date
+            </button>
+        </div>
+    </div>
+
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon">⚠️</div>
+            <h2 id="confirmTitle">Confirm Action</h2>
+            <p id="confirmMessage">Are you sure?</p>
+            <div class="modal-buttons">
+                <button class="cancel-button" onclick="closeConfirmModal()">Cancel</button>
+                <button class="delete-button" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden"></div>
+
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

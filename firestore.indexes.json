@@ -1,0 +1,14 @@
+﻿{
+  "indexes": [
+    {
+      "collectionGroup": "tasks",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "reminderTime", "order": "ASCENDING" },
+        { "fieldPath": "date",         "order": "ASCENDING" },
+        { "fieldPath": "completed",    "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
