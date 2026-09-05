@@ -1483,7 +1483,8 @@ function setDifficulty(diff, btn) {
 let currentQuizCount = 10; // Default is now 10
 
 function setQuestionCount(count, btn) {
-    currentQuizCount = count;
+    currentQuizCount = parseInt(count, 10); // always a true integer
+    console.log('✅ setQuestionCount called — currentQuizCount set to:', currentQuizCount);
 
     // Clear the custom input box when a button is clicked
     document.getElementById('customQuestionCount').value = '';
@@ -1530,7 +1531,9 @@ function backToSubjects() {
 }
 
 function launchQuiz() {
-    console.log("🎯 launchQuiz fired — currentQuizCount:", currentQuizCount, "| selectedDifficulty:", selectedDifficulty, "| selectedUnit:", selectedUnit);
+    const requestedCount = parseInt(currentQuizCount, 10);
+    console.log("🎯 launchQuiz — requestedCount:", requestedCount, "| difficulty:", selectedDifficulty, "| unit:", selectedUnit);
+
     if (selectedUnit === null) {
         showToast("⚠️ Please select a unit first!", "error");
         return;
@@ -1543,24 +1546,26 @@ function launchQuiz() {
     }
 
     let questions = [...(unitData[selectedDifficulty] || [])];
+    console.log("📦 Questions in chosen difficulty:", questions.length);
+
     if (questions.length === 0) {
         showToast("⚠️ No questions for this difficulty!", "error");
         return;
     }
 
-    // If requested count is more than available in chosen difficulty,
-    // pool in questions from other difficulties to fill up
-    if (currentQuizCount > questions.length) {
-        const allDiffs = ["easy", "moderate", "hard"];
-        allDiffs.forEach(diff => {
+    // Pool from other difficulties if we need more questions
+    if (requestedCount > questions.length) {
+        ["easy", "moderate", "hard"].forEach(diff => {
             if (diff !== selectedDifficulty && unitData[diff]) {
                 questions = questions.concat(unitData[diff]);
             }
         });
+        console.log("🔄 After pooling all difficulties:", questions.length, "questions available");
     }
 
-    // Shuffle all pooled questions and take only what was requested
-    questions = questions.sort(() => Math.random() - 0.5).slice(0, currentQuizCount);
+    // Shuffle and slice to exact requested count
+    questions = questions.sort(() => Math.random() - 0.5).slice(0, requestedCount);
+    console.log("✂️ Final questions after slice:", questions.length);
 
     currentQuiz = questions;
     currentQ = 0;
