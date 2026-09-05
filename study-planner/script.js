@@ -1541,17 +1541,25 @@ function launchQuiz() {
         return;
     }
 
-    let questions = unitData[selectedDifficulty] || [];
+    let questions = [...(unitData[selectedDifficulty] || [])];
     if (questions.length === 0) {
         showToast("⚠️ No questions for this difficulty!", "error");
         return;
     }
 
-    // Shuffle and limit
-    questions = [...questions].sort(() => Math.random() - 0.5);
-    if (selectedQuestionCount < questions.length) {
-        questions = questions.slice(0, selectedQuestionCount);
+    // If requested count is more than available in chosen difficulty,
+    // pool in questions from other difficulties to fill up
+    if (currentQuizCount > questions.length) {
+        const allDiffs = ["easy", "moderate", "hard"];
+        allDiffs.forEach(diff => {
+            if (diff !== selectedDifficulty && unitData[diff]) {
+                questions = questions.concat(unitData[diff]);
+            }
+        });
     }
+
+    // Shuffle all pooled questions and take only what was requested
+    questions = questions.sort(() => Math.random() - 0.5).slice(0, currentQuizCount);
 
     currentQuiz = questions;
     currentQ = 0;
