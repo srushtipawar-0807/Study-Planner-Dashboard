@@ -30,29 +30,29 @@ console.log("Firebase connected successfully!");
 
 const VAPID_KEY = "BFi3UTxzXC9feXZT6092qGuYeUowPnLRyDUcruQhCDBD9PUZxTfU2QUgCwB6xDoLaZZ0Y5JA9NCYj8L_6xhK4WQ";
 let messaging = null;
-let fcmToken   = null;
+let fcmToken = null;
 
 /** Register SW + initialise FCM + request permission */
 async function initNotifications() {
     // Service workers need https:// or localhost
     console.log("Notification check:");
-console.log("Current URL:", window.location.href);
-console.log("Service Worker supported:", 'serviceWorker' in navigator);
-console.log("Notification supported:", 'Notification' in window);
+    console.log("Current URL:", window.location.href);
+    console.log("Service Worker supported:", 'serviceWorker' in navigator);
+    console.log("Notification supported:", 'Notification' in window);
 
-if (!('serviceWorker' in navigator)) {
-    console.warn("Service Workers are not supported in this browser.");
-    return;
-}
+    if (!('serviceWorker' in navigator)) {
+        console.warn("Service Workers are not supported in this browser.");
+        return;
+    }
 
-if (!('Notification' in window)) {
-    console.warn("Notifications are not supported in this browser.");
-    return;
-}
+    if (!('Notification' in window)) {
+        console.warn("Notifications are not supported in this browser.");
+        return;
+    }
 
     try {
         // 1️⃣ Register the Firebase Messaging Service Worker
-       const swReg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+        const swReg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
         console.log("[FCM] Service Worker registered:", swReg);
 
         // 2️⃣ Initialise Firebase Messaging
@@ -67,20 +67,20 @@ if (!('Notification' in window)) {
         }
 
         // 4️⃣ Get FCM token
-try {
-    fcmToken = await messaging.getToken({
-        vapidKey: VAPID_KEY,
-        serviceWorkerRegistration: swReg
-    });
+        try {
+            fcmToken = await messaging.getToken({
+                vapidKey: VAPID_KEY,
+                serviceWorkerRegistration: swReg
+            });
 
-    console.log("[FCM] Token:", fcmToken);
+            console.log("[FCM] Token:", fcmToken);
 
-} catch (tokenError) {
-    console.warn("[FCM] Push token unavailable:", tokenError.message);
+        } catch (tokenError) {
+            console.warn("[FCM] Push token unavailable:", tokenError.message);
 
-    // Website आणि local reminders तरीही काम करतील
-    fcmToken = null;
-}
+            // Website आणि local reminders तरीही काम करतील
+            fcmToken = null;
+        }
 
         // 5️⃣ Save token to Firestore (so a Cloud Function can target this device)
         if (fcmToken) {
@@ -96,7 +96,7 @@ try {
         messaging.onMessage((payload) => {
             console.log("[FCM] Foreground message:", payload);
             const title = payload.notification?.title || "📚 Study Reminder";
-            const body  = payload.notification?.body  || "Time to study!";
+            const body = payload.notification?.body || "Time to study!";
             showToast(`🔔 ${title} — ${body}`, "success", 8000);
             // Also show native notification
             if (Notification.permission === "granted") {
@@ -157,7 +157,7 @@ async function fireMissedReminders() {
                 localStorage.setItem(notifKey, "1");
 
                 // Calculate how long ago it was missed
-                const diffMs  = now - taskDateTime;
+                const diffMs = now - taskDateTime;
                 const diffMin = Math.floor(diffMs / 60000);
                 let agoText = "";
                 if (diffMin < 60) agoText = `${diffMin} min ago`;
@@ -173,7 +173,7 @@ async function fireMissedReminders() {
                 });
 
                 // Mark in Firestore
-                db.collection("tasks").doc(String(task.id)).update({ notified: true }).catch(() => {});
+                db.collection("tasks").doc(String(task.id)).update({ notified: true }).catch(() => { });
                 missedCount++;
             }
         }
@@ -197,21 +197,21 @@ async function checkAndFireReminders() {
         const snapshot = await db.collection("tasks").get();
         const freshTasks = snapshot.docs.map(d => ({ ...d.data(), id: String(d.id) }));  // id AFTER spread to always override stored numeric id
 
-        const now     = new Date();
-        const hh      = String(now.getHours()).padStart(2, "0");
-        const mm      = String(now.getMinutes()).padStart(2, "0");
-        const today   = getLocalDateString(now);
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const today = getLocalDateString(now);
         const currentTime = `${hh}:${mm}`;
 
         // Also check 1 minute ago (catches cases where page opened mid-minute)
         const prev = new Date(now - 60000);
-        const prevTime = `${String(prev.getHours()).padStart(2,"0")}:${String(prev.getMinutes()).padStart(2,"0")}`;
+        const prevTime = `${String(prev.getHours()).padStart(2, "0")}:${String(prev.getMinutes()).padStart(2, "0")}`;
 
         freshTasks.forEach(task => {
             if (!task.reminderTime || task.completed) return;
 
-            const isNow  = task.reminderTime === currentTime && task.date === today;
-            const isPrev = task.reminderTime === prevTime    && task.date === today;
+            const isNow = task.reminderTime === currentTime && task.date === today;
+            const isPrev = task.reminderTime === prevTime && task.date === today;
 
             if (!isNow && !isPrev) return;
 
@@ -237,7 +237,7 @@ async function checkAndFireReminders() {
             showToast(`🔔 Reminder: "${task.name}" — time to study!`, "success", 10000);
 
             // Mark as notified in Firestore
-            db.collection("tasks").doc(String(task.id)).update({ notified: true }).catch(() => {});
+            db.collection("tasks").doc(String(task.id)).update({ notified: true }).catch(() => { });
         });
     } catch (e) {
         console.warn("[Reminder] Could not check tasks:", e);
@@ -919,13 +919,13 @@ function playAlarmSound() {
         // Play 3 beeps
         const beepTimes = [0, 0.4, 0.8];
         beepTimes.forEach(startTime => {
-            const osc   = ctx.createOscillator();
-            const gain  = ctx.createGain();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
 
             osc.connect(gain);
             gain.connect(ctx.destination);
 
-            osc.type      = "sine";
+            osc.type = "sine";
             osc.frequency.setValueAtTime(880, ctx.currentTime + startTime);         // A5 note
             osc.frequency.setValueAtTime(1100, ctx.currentTime + startTime + 0.1);  // pitch up
 
@@ -1030,10 +1030,10 @@ function closeTaskModal() {
 }
 
 function saveTask() {
-    const name         = document.getElementById("taskInput").value.trim();
-    const subject      = document.getElementById("taskSubject").value;
-    const date         = document.getElementById("taskDate").value;
-    const priority     = document.getElementById("taskPriority").value;
+    const name = document.getElementById("taskInput").value.trim();
+    const subject = document.getElementById("taskSubject").value;
+    const date = document.getElementById("taskDate").value;
+    const priority = document.getElementById("taskPriority").value;
     const reminderTime = document.getElementById("taskReminderTime").value; // e.g. "09:30"
 
     if (!name) {
@@ -1438,7 +1438,7 @@ let quizScoreNum = 0;
 let activeSubject = "";
 let selectedUnit = null;
 let selectedDifficulty = "easy";
-// selectedQuestionCount removed — use currentQuizCount instead
+let selectedQuestionCount = 5;
 
 /* QUIZ SETUP FLOW */
 
@@ -1549,8 +1549,8 @@ function launchQuiz() {
 
     // Shuffle and limit
     questions = [...questions].sort(() => Math.random() - 0.5);
-    if (currentQuizCount < questions.length) {
-        questions = questions.slice(0, currentQuizCount);
+    if (selectedQuestionCount < questions.length) {
+        questions = questions.slice(0, selectedQuestionCount);
     }
 
     currentQuiz = questions;
@@ -1941,6 +1941,22 @@ function dismissWelcome() {
     setTimeout(() => {
         screen.remove();
     }, 700);
+}
+
+// Auto-dismiss after 10 seconds if user doesn't click
+// (remove these 3 lines if you don't want auto-dismiss)
+setTimeout(() => {
+    if (document.getElementById("welcomeScreen")) {
+        dismissWelcome();
+    }
+}, 10000);
+
+screen.classList.add("hide");
+
+// Remove from DOM after animation finishes
+setTimeout(() => {
+    screen.remove();
+}, 700);
 }
 
 // Auto-dismiss after 10 seconds if user doesn't click
