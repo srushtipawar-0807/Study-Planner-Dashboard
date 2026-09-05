@@ -1965,19 +1965,3 @@ setTimeout(() => {
     }
 }, 10000);
 
-screen.classList.add("hide");
-
-// Remove from DOM after animation finishes
-setTimeout(() => {
-    screen.remove();
-}, 700);
-}
-
-// Auto-dismiss after 10 seconds if user doesn't click
-// (remove these 3 lines if you don't want auto-dismiss)
-setTimeout(() => {
-    if (document.getElementById("welcomeScreen")) {
-        dismissWelcome();
-    }
-}, 10000);
-
